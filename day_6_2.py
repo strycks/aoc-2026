@@ -25,11 +25,11 @@ def bfs(src):
                 q.append(v)
     return dist
 
-dist = {c: bfs(c) for c in corners}
 cA = corners[0]
-cB = min([c for c in corners if c != cA], key=lambda c: dist[cA][c])
+dist = {cA: bfs(cA)}
+cB = min(corners[1:], key=lambda c: dist[cA][c])
+dist[cB] = bfs(cB)
 L = dist[cA][cB]
-matrix = [[0] * (L + 1) for _ in range(L + 1)]
 coords = {}
 for x in dist[cA]:
     dA = dist[cA][x]
@@ -42,7 +42,6 @@ for x in dist[cA]:
     # -> c = dA - r
     r = (dA + dB - L) // 2
     c = dA - r
-    matrix[r][c] = x
     coords[x] = (r, c)
 
 rotate = lambda x, y: (y, L - x)
