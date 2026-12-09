@@ -1,6 +1,6 @@
+from collections import defaultdict, deque
 from fractions import Fraction
 import sys
-from collections import defaultdict, deque
 
 pos = {}
 info = defaultdict(list)
@@ -85,8 +85,6 @@ while olen != len(q):
         if unsol:
             prev.append(u)
     prev, q = q, prev
-
-print(len(solved), len(cons), len(pos))
 
 # now, we have to construct a matrix based on unsolved constraints
 
